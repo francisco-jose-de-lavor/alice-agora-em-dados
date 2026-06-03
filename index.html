@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alice Agora em Dados</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap');
+:root{
+  --magenta:#BE0380; --magenta-dark:#8B025C; --black-magenta:#40002D;
+  --off-white:#F5F3F2; --lavender:#E8E0E6; --lavender-mid:#D4C5D0; --text:#40002D; --text-muted:#7A4F6A;
+  --alice-wordmark:url('./alice-wordmark.svg');
+}
+*{box-sizing:border-box;}
+body{font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;background:var(--off-white);color:var(--text);margin:0;
+  -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;}
+.wrap{max-width:880px;margin:0 auto;padding:72px 28px 48px;width:100%;flex:1;}
+.brand{display:block;width:78px;height:42px;background-image:var(--alice-wordmark);background-repeat:no-repeat;
+  background-position:left center;background-size:contain;margin-bottom:40px;}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--magenta);margin-bottom:18px;}
+h1{font-size:clamp(40px,6vw,68px);font-weight:200;line-height:1.05;letter-spacing:-1.5px;color:var(--black-magenta);margin:0 0 16px;}
+h1 strong{font-weight:500;}
+.sub{font-size:17px;font-weight:300;color:var(--text-muted);max-width:560px;line-height:1.5;margin:0 0 48px;}
+.list{display:flex;flex-direction:column;gap:16px;}
+a.readout{display:grid;grid-template-columns:120px 1fr auto;gap:24px;align-items:center;text-decoration:none;color:inherit;
+  background:#fff;border:1px solid var(--lavender);border-left:4px solid var(--magenta);border-radius:16px;
+  padding:24px 28px;transition:.25s cubic-bezier(.4,0,.2,1);}
+a.readout:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(64,0,45,.10);border-left-color:var(--magenta-dark);}
+.date{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--magenta-dark);line-height:1.3;}
+.rtitle{font-size:20px;font-weight:500;color:var(--black-magenta);margin-bottom:4px;letter-spacing:-.3px;}
+.rdesc{font-size:14px;font-weight:300;color:var(--text-muted);line-height:1.5;}
+.open{font-size:14px;font-weight:600;color:var(--magenta);white-space:nowrap;}
+footer{border-top:1px solid var(--lavender);padding:24px 28px;text-align:center;font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--text-muted);}
+@media(max-width:640px){a.readout{grid-template-columns:1fr;gap:8px;}.open{justify-self:start;}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="brand" role="img" aria-label="alice"></span>
+    <div class="eyebrow">Squad Alice Agora · Readouts</div>
+    <h1>Alice Agora<br><strong>em Dados</strong></h1>
+    <p class="sub">Leituras periódicas do produto de entrada dos membros — engajamento, Agente 00, operações e PA Digital.</p>
+
+    <div class="list">
+      <!-- NOVO READOUT: copie um bloco <a class="readout"> abaixo, ajuste data/título/descrição e o href para a pasta YYYY-MM-DD/ -->
+      <a class="readout" href="2026-06-03/">
+        <div class="date">03 jun<br>2026</div>
+        <div>
+          <div class="rtitle">Alice Agora em Dados</div>
+          <div class="rdesc">Engajamento (e por rota), Agente 00, operações e a nova tela de finalização do PA Digital.</div>
+        </div>
+        <span class="open">abrir &rarr;</span>
+      </a>
+      <a class="readout" href="2026-05-13/">
+        <div class="date">13 mai<br>2026</div>
+        <div>
+          <div class="rtitle">Resultados Nova Home + Agente 00</div>
+          <div class="rdesc">1º readout — retrospectiva de 12 semanas e 4 lançamentos.</div>
+        </div>
+        <span class="open">abrir &rarr;</span>
+      </a>
+    </div>
+  </div>
+  <footer>Squad Alice Agora · uso interno</footer>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1QD'26 · Squad Alice Agora · Resultados Nova Home</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap');
+
+:root {
+  /* ── Paleta Alice (oficial — ver references/design-system.md) ── */
+  --magenta:        #BE0380;
+  --magenta-dark:   #8B025C;
+  --black-magenta:  #40002D;
+  --beterraba:      #69004B;
+  --off-white:      #F5F3F2;
+  --off-grey:       #DDDDD5;
+  --off-purple:     #DEE2ED;
+  --lavender:       #E8E0E6;
+  --lavender-mid:   #D4C5D0;
+  --text:           #40002D;
+  --text-muted:     #7A4F6A;
+
+  /* Auxiliares — só use se layout exigir diferenciação (ex: roadmap) */
+  --green:  #0F9D58;
+  --amber:  #B45309;
+  --red:    #B91C1C;
+  --blue:   #4285F4;
+  --purple: #7C3AED;
+  --orange: #E8710A;
+  --slate:  #78909C;
+
+  --sidebar-w:      230px;
+  --transition:     0.35s cubic-bezier(0.4,0,0.2,1);
+
+  /* ── Wordmark oficial Alice (serif custom, extraído do template 2026) ──
+     IMPORTANTE: o token entre aspas simples na próxima linha é um
+     PLACEHOLDER. Ele é substituído pelo data URI real no momento da
+     geração do deck, via shell (awk / sed). NUNCA transcreva o base64
+     manualmente — tem 11k+ caracteres e qualquer LLM corrompe na
+     transcrição. Ver SKILL.md Fase 3.1 para o comando exato.
+
+     Use com <span class="alice-wordmark"></span>.
+     Em fundo escuro, adicione também a classe .alice-wordmark-invert. */
+  --alice-wordmark: url('./alice-wordmark.svg');
+}
+
+/* ─────────────────────── WORDMARK ALICE ─────────────────────── */
+.alice-wordmark {
+  display: inline-block;
+  background-image: var(--alice-wordmark);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  /* Dimensões padrão — sobrescreva inline ou com utility class */
+  width: 72px;
+  height: 38px;
+  vertical-align: middle;
+}
+.alice-wordmark-invert { filter: brightness(0) invert(1); }
+.alice-wordmark-lg { width: 260px; height: 140px; }  /* capa / missão */
+.alice-wordmark-md { width: 140px; height: 75px; }   /* divisores */
+.alice-wordmark-sm { width: 72px; height: 38px; }    /* header interno */
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--off-white);
+  color: var(--text);
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─────────────────────── SIDEBAR ─────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--black-magenta);
+  color: #fff;
+  padding: 32px 22px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+.sidebar-brand {
+  /* Usa o wordmark oficial. Fica branco via filter:invert. */
+  display: block;
+  width: 62px;
+  height: 33px;
+  background-image: var(--alice-wordmark);
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: contain;
+  filter: brightness(0) invert(1);
+  margin-bottom: 8px;
+}
+.sidebar-brand .txt { display: none; }  /* fallback se CSS não carregar */
+.sidebar-deck {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 40px;
+}
+.nav-item {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  padding: 11px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 2px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.1px;
+}
+.nav-item .num {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  min-width: 18px;
+}
+.nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.95);
+}
+.nav-item.active {
+  background: var(--magenta);
+  color: #fff;
+}
+.nav-item.active .num { color: rgba(255,255,255,0.7); }
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─────────────────────── MAIN / SECTIONS ─────────────────────── */
+#main {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  position: relative;
+}
+.section {
+  display: none;
+  min-height: 100vh;
+  animation: fadeIn .4s ease;
+  padding: 64px 72px;
+}
+.section.active { display: block; }
+/* Capas e missões ocupam o viewport inteiro (sem padding interno) */
+#s00.section.active,
+#s01.section.active { display: flex; padding: 0; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────── TÍTULOS ─────────────────────── */
+.section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 42px;
+  font-weight: 200;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  color: var(--black-magenta);
+  margin: 0 0 36px 0;
+  max-width: 900px;
+}
+.section-title strong { font-weight: 500; }
+.section-subtitle {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin: -24px 0 40px 0;
+  max-width: 780px;
+  line-height: 1.5;
+}
+
+/* ─────────────────────── CARDS ─────────────────────── */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 26px 28px;
+  border: 1px solid var(--lavender);
+  transition: var(--transition);
+}
+.card.accent-dark  { border-left: 4px solid var(--black-magenta); }
+.card.accent-mag   { border-left: 4px solid var(--magenta); }
+.card.accent-amber { border-left: 4px solid var(--amber); }
+.card-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--black-magenta);
+  margin: 0 0 16px 0;
+}
+.card ul { margin: 0; padding-left: 18px; color: var(--text); }
+.card ul li {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.55;
+  margin-bottom: 9px;
+}
+.card ul li::marker { color: var(--magenta); }
+
+/* Grids */
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ─────────────────────── BADGES ─────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.badge-mag   { background: var(--magenta); color: #fff; }
+.badge-amber { background: var(--amber);   color: #fff; }
+.badge-red   { background: var(--red);     color: #fff; }
+.badge-dark  { background: var(--black-magenta); color: #fff; }
+.badge-green { background: var(--green);   color: #fff; }
+.badge-slate { background: var(--slate);   color: #fff; }
+.badge-soft  { background: var(--lavender); color: var(--black-magenta); }
+
+/* ─────────────────────── HIPÓTESE ─────────────────────── */
+.hypothesis {
+  margin-top: 28px;
+  background: var(--magenta);
+  color: #fff;
+  padding: 22px 26px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.55;
+}
+.hypothesis strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+
+/* ─────────────────────── TABELAS ─────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--lavender);
+  font-size: 14px;
+}
+.data-table th {
+  background: var(--lavender);
+  color: var(--black-magenta);
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 14px 18px;
+}
+.data-table td {
+  padding: 14px 18px;
+  border-top: 1px solid var(--lavender);
+  font-weight: 300;
+  vertical-align: top;
+}
+.data-table td.label { font-weight: 500; color: var(--black-magenta); }
+.data-table tr.group-header td {
+  background: var(--magenta);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 18px;
+}
+.data-table tr.total td {
+  background: var(--black-magenta);
+  color: #fff;
+  font-weight: 600;
+}
+.data-table td.num {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* ─────────────────────── FLUXO / DECISION TREE ─────────────────────── */
+.flow { display: flex; flex-direction: column; gap: 8px; }
+.flow-node {
+  background: #fff;
+  border: 1px solid var(--lavender);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--black-magenta);
+  align-self: center;
+  max-width: 90%;
+  text-align: center;
+}
+.flow-node.start {
+  background: var(--black-magenta);
+  color: #fff;
+  border-color: var(--black-magenta);
+  font-weight: 500;
+}
+.flow-node.decision {
+  border: 1px dashed var(--magenta);
+  color: var(--magenta-dark);
+  font-weight: 500;
+}
+.flow-node.end-pos {
+  background: var(--lavender);
+  border-color: var(--lavender-mid);
+}
+.flow-arrow {
+  align-self: center;
+  width: 2px;
+  height: 18px;
+  background: var(--lavender-mid);
+  position: relative;
+}
+.flow-arrow::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 6px solid var(--lavender-mid);
+}
+.flow-split { display: flex; gap: 20px; justify-content: center; align-items: flex-start; }
+.flow-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.flow-branch-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.flow-side-note {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  background: var(--lavender);
+  border-radius: 10px;
+  margin-top: 10px;
+  border-left: 3px solid var(--magenta);
+}
+
+/* ─────────────────────── SPLIT LAYOUT ─────────────────────── */
+.split-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; }
+.split-layout > .col { display: flex; flex-direction: column; gap: 14px; }
+.block {
+  background: #fff;
+  border: 1px solid var(--lavender);
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+.block h4 {
+  margin: 0 0 10px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--magenta-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.block ul { margin: 0; padding-left: 18px; }
+.block ul li {
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+.block ul li::marker { color: var(--magenta); }
+
+/* ─────────────────────── CALLOUT ─────────────────────── */
+.callout {
+  background: var(--lavender);
+  border-radius: 14px;
+  padding: 22px 26px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--black-magenta);
+  margin-top: 22px;
+  border-left: 4px solid var(--magenta);
+}
+
+/* ─────────────────────── CHECKLIST ─────────────────────── */
+.checklist { max-width: 760px; margin: 40px 0; }
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--lavender);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--black-magenta);
+}
+.checklist-item:last-child { border-bottom: none; }
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--black-magenta);
+  border-radius: 5px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ─────────────────────── QUESTION CARDS ─────────────────────── */
+.question-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.question {
+  background: #fff;
+  border: 1px solid var(--lavender);
+  border-left: 4px solid var(--magenta);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.question .num { font-size: 22px; font-weight: 200; color: var(--magenta); line-height: 1; }
+.question p { margin: 0; font-size: 14.5px; font-weight: 300; color: var(--black-magenta); line-height: 1.5; }
+
+/* ─────────────────────── FOOTNOTE ─────────────────────── */
+.section-footnote {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lavender);
+  font-size: 12px;
+  color: var(--text-muted);
+  max-width: 820px;
+  line-height: 1.55;
+}
+
+/* ─────────────────────── ARCH DIAGRAM ─────────────────────── */
+.arch-diagram {
+  background: #fff;
+  border: 1px solid var(--lavender);
+  border-radius: 18px;
+  padding: 28px;
+  margin-top: 8px;
+}
+.arch-header { display: flex; gap: 16px; align-items: stretch; margin-bottom: 22px; }
+.arch-title {
+  flex: 0 0 auto;
+  background: var(--black-magenta);
+  color: #fff;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+}
+.arch-oos {
+  flex: 1;
+  background: #FFF8B8;
+  color: var(--black-magenta);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+}
+.arch-oos-label { font-weight: 700; margin-right: 6px; letter-spacing: 0.3px; }
+.arch-body {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 0.9fr;
+  gap: 22px;
+  align-items: start;
+  position: relative;
+}
+.arch-col { display: flex; flex-direction: column; gap: 14px; }
+.arch-col-agent { justify-content: center; padding-top: 32px; }
+.arch-col-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  min-height: 14px;
+}
+.arch-node {
+  background: var(--lavender);
+  border: 1px solid var(--lavender-mid);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--black-magenta);
+  position: relative;
+}
+.arch-node-title { font-size: 13px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; letter-spacing: 0.2px; }
+.arch-node-title:last-child { margin-bottom: 0; }
+.arch-node-sub { font-size: 11.5px; font-weight: 300; line-height: 1.45; color: var(--text-muted); }
+.arch-node-soft { background: #fff; border-style: dashed; }
+.arch-node-agent {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: #fff;
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(190,3,128,0.15);
+}
+.arch-node-agent .arch-node-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.arch-node-out { background: #fff; border-left: 4px solid var(--magenta); }
+.arch-node.arch-node-out .arch-node-title { color: var(--black-magenta); }
+.arch-col-inputs .arch-node::after,
+.arch-col-outputs .arch-node::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: var(--lavender-mid);
+}
+.arch-col-inputs .arch-node::after { right: -12px; }
+.arch-col-outputs .arch-node::before { left: -12px; }
+.arch-badge {
+  position: absolute;
+  top: -10px;
+  right: 14px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* ─────────────────────── RESPONSIVE ─────────────────────── */
+@media (max-width: 1100px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .split-layout { grid-template-columns: 1fr; }
+  .section { padding: 40px 32px; }
+  .arch-body { grid-template-columns: 1fr; }
+  .arch-col-agent { padding-top: 0; }
+  .arch-col-inputs .arch-node::after,
+  .arch-col-outputs .arch-node::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ SIDEBAR ══════════════════
+     Preencha os itens abaixo com as seções reais do deck.
+     Cada botão chama go('sNN', this) — o id precisa bater
+     com o id da section correspondente. -->
+<aside id="sidebar">
+  <div class="sidebar-brand" role="img" aria-label="alice"><span class="txt">alice</span></div>
+  <div class="sidebar-deck">1QD'26 · Alice Agora</div>
+
+  <button class="nav-item active" onclick="go('s00', this)"><span class="num">00</span> Capa</button>
+  <button class="nav-item" onclick="go('s01', this)"><span class="num">01</span> Missão</button>
+  <button class="nav-item" onclick="go('s02', this)"><span class="num">02</span> Fases do produto</button>
+  <button class="nav-item" onclick="go('s03', this)"><span class="num">03</span> Conversão home → atendimento</button>
+  <button class="nav-item" onclick="go('s04', this)"><span class="num">04</span> Como o membro escolhe entrar</button>
+  <button class="nav-item" onclick="go('s05', this)"><span class="num">05</span> Eficiência: esforço como dado</button>
+  <button class="nav-item" onclick="go('s06', this)"><span class="num">06</span> Agente 00 entrega?</button>
+  <button class="nav-item" onclick="go('s07', this)"><span class="num">07</span> Mudança de operação</button>
+  <button class="nav-item" onclick="go('s08', this)"><span class="num">08</span> CSAT</button>
+  <button class="nav-item" onclick="go('s09', this)"><span class="num">09</span> Métricas por macrotema</button>
+  <button class="nav-item" onclick="go('s10', this)"><span class="num">10</span> Conclusões e backlog</button>
+
+  <div class="sidebar-footer">maio · 2026</div>
+</aside>
+
+<!-- ══════════════════ MAIN ══════════════════
+     Cada slide é uma <section id="sNN" class="section">.
+     A primeira seção (s00) tem class="section active" para
+     aparecer ao carregar; as outras só "section". -->
+<main id="main">
+
+<!-- ═══════════ s00 · Capa ═══════════ -->
+<section id="s00" class="section active" style="padding:0;min-height:100vh;">
+  <div style="flex:1.4;display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px;background:var(--off-white);min-height:100vh;">
+    <span class="alice-wordmark alice-wordmark-sm" role="img" aria-label="alice"></span>
+
+    <div style="max-width:920px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--magenta);margin-bottom:24px;">
+        1QD'26 · Squad Alice Agora · Readout interno
+      </div>
+      <h1 style="font-size:clamp(42px,6vw,82px);font-weight:200;line-height:1.05;color:var(--black-magenta);margin:0;letter-spacing:-1.5px;">
+        Resultados da<br><strong style="font-weight:500;">Nova Home + Agente 00</strong>
+      </h1>
+      <p style="font-size:18px;font-weight:300;color:var(--text-muted);margin:28px 0 0 0;max-width:680px;line-height:1.5;">
+        12 semanas, 4 lançamentos. Vamos olhar juntos o que cada peça entregou, o que aprendemos, e o que ainda está aberto.
+      </p>
+    </div>
+
+    <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);font-weight:600;">
+      Maio · 2026
+    </div>
+  </div>
+
+  <div style="flex:1;background:var(--black-magenta);color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:34px;min-height:100vh;">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:8px;">De</div>
+      <div style="font-size:18px;font-weight:300;color:#fff;">Squad Alice Agora</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:8px;">Para</div>
+      <div style="font-size:18px;font-weight:300;color:#fff;">A própria squad</div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:8px;">Fontes</div>
+      <div style="font-size:14px;font-weight:300;color:rgba(255,255,255,0.85);line-height:1.55;">
+        Dashboard #1955 do Metabase<br>+ base #55710 (canais Nova Home)
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:8px;">Janela</div>
+      <div style="font-size:18px;font-weight:300;color:#fff;">19/fev — 05/mai · 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s01 · Missão (OBRIGATÓRIO) ═══════════ -->
+<section id="s01" class="section" style="padding:0;min-height:100vh;">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:52px 64px;background:var(--off-white);position:relative;overflow:hidden;min-height:100vh;">
+    <span class="alice-wordmark alice-wordmark-sm" role="img" aria-label="alice"></span>
+
+    <div style="max-width:520px;">
+      <p style="font-size:clamp(36px,5vw,64px);font-weight:200;line-height:1.12;color:var(--black-magenta);margin:0;letter-spacing:-1px;">
+        Tornar<br>o mundo<br>mais<br>saudável
+      </p>
+    </div>
+
+    <div>
+      <svg width="28" height="26" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 24.5S1 16.3 1 8.5A6.5 6.5 0 0 1 14 5.2 6.5 6.5 0 0 1 27 8.5C27 16.3 14 24.5 14 24.5Z" fill="#40002D"/>
+      </svg>
+    </div>
+
+    <div style="position:absolute;right:0;top:50%;transform:translateY(-50%);width:45%;display:flex;align-items:center;justify-content:center;pointer-events:none;">
+      <svg viewBox="0 0 340 320" width="100%" xmlns="http://www.w3.org/2000/svg" style="max-width:380px;">
+        <path d="M170 10 L320 110 L320 300 L20 300 L20 110 Z" fill="#BE0380"/>
+        <rect x="20" y="110" width="300" height="190" rx="20" fill="#BE0380"/>
+        <polygon points="170,10 320,110 20,110" fill="#BE0380"/>
+        <rect x="55" y="138" width="230" height="150" rx="16" fill="#8B025C"/>
+        <polygon points="170,55 295,138 45,138" fill="#8B025C"/>
+        <rect x="88" y="163" width="164" height="115" rx="12" fill="#40002D"/>
+        <polygon points="170,95 265,163 75,163" fill="#40002D"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s02 · Fases do produto ═══════════ -->
+<section id="s02" class="section">
+  <div class="section-label">02 · Linha do tempo</div>
+  <h1 class="section-title">Em 12 semanas, o produto migrou do <strong>determinístico puro</strong><br>para o <strong>híbrido com IA</strong> — e o membro acompanhou</h1>
+
+  <div style="margin-top:24px;">
+    <img src="imgs/card_56128.png" alt="Fase do produto · volume semanal por modo de entrada" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+    <div class="section-footnote" style="margin-top:18px;">
+      Fonte: Metabase #56128 · janela 16/fev—04/mai
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-top:20px;">
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">19/fev · Protótipo da Home</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">UX nova sem inteligência. Atalhos determinísticos + texto livre roteado pelo time agudo.</p>
+      </div>
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">06/abr · Agente 00</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">IA classifica texto livre em micro-tema e roteia direto. Fim do roteamento manual.</p>
+      </div>
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">13/abr · Sugestões contextuais</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">2ª camada de sugestão dentro de cada atalho — 1 tap, T0 pré-carregada.</p>
+      </div>
+      <div class="card accent-dark">
+        <div class="card-title">06/mai · 2 atendimentos simultâneos</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">Permite assistencial + administrativo abertos ao mesmo tempo. Efeito ainda não medido.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s03 · A Nova Home converte mais? ═══════════ -->
+<section id="s03" class="section">
+  <div class="section-label">03 · A Nova Home converte mais?</div>
+  <h1 class="section-title"><strong>Sim.</strong> Estabilizou em ~20% vs ~15% da Home antiga<br>(+5 p.p. / +30% relativo)</h1>
+
+  <div style="margin-top:20px;">
+    <img src="imgs/card_54207.png" alt="Taxa de conversão Home → Atendimento (Nova vs Antiga)" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+    <div class="section-footnote" style="margin-top:14px;">
+      Fonte: Metabase #54207 · janela 02/fev—27/abr
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;">
+      <div class="card accent-dark">
+        <div class="card-title">Como esse número é calculado</div>
+        <ul style="font-size:13px;">
+          <li><strong>Unidade:</strong> combinação <em>membro × dia</em>.</li>
+          <li><strong>Denominador:</strong> dias-membro com pelo menos 1 view de <code>redesign_alice_agora</code>.</li>
+          <li><strong>Numerador:</strong> dias-membro que abriram um canal naquele mesmo dia, com a tag <code>new_home_aa</code> (Nova) ou sem (Antiga).</li>
+          <li><strong>Cohort:</strong> membro é "Nova Home" se já criou ao menos 1 canal com <code>new_home_aa</code> no período.</li>
+        </ul>
+      </div>
+      <div class="hypothesis" style="font-size:14px;margin-top:0;">
+        <strong>Leitura</strong>
+        Após o ramp inicial (até 02/mar), Nova Home estabiliza em ~19–20% e mantém o patamar mesmo após o A00 (06/abr) — UX nova entrega o ganho de conversão antes da IA entrar.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s04 · Como o membro escolhe entrar ═══════════ -->
+<section id="s04" class="section">
+  <div class="section-label">04 · Como o membro escolhe entrar</div>
+  <h1 class="section-title">Distribuição equilibrada — atalho e texto livre dividem o uso. <br>Os 4 atalhos cobrem <strong>demanda real e diversificada</strong></h1>
+
+  <div class="grid-2" style="margin-top:18px;align-items:start;">
+    <div>
+      <img src="imgs/card_57713.png" alt="Distribuição atalho vs texto livre — fase teste" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+      <div style="margin-top:12px;font-size:13px;font-weight:300;color:var(--text);line-height:1.55;">
+        <strong style="color:var(--magenta-dark);">Quase 50/50</strong> entre atalho determinístico e texto livre na fase teste — quando o caminho determinístico existe, o membro escolhe ele em metade das vezes.
+      </div>
+    </div>
+
+    <div>
+      <img src="imgs/card_57714.png" alt="Distribuição dos 4 atalhos — fase teste" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+      <div style="margin-top:12px;font-size:13px;font-weight:300;color:var(--text);line-height:1.55;">
+        Sintomas, Rede e Autorização concentram <strong style="color:var(--magenta-dark);">~95% dos cliques</strong> (29–35% cada). Emergência ~6%, como esperado.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-footnote" style="margin-top:24px;">
+    Fonte: Metabase #57713 e #57714 · base #55710 com <code>is_agente_00_or_shortcut_sugg = 0</code> · 19/fev—12/abr
+  </div>
+</section>
+
+<!-- ═══════════ s05 · Eficiência: esforço como dado ═══════════ -->
+<section id="s05" class="section">
+  <div class="section-label">05 · Eficiência</div>
+  <h1 class="section-title">Esforço como dado quantitativo — o membro chega ao cuidado <strong>mais rápido e com menos cliques</strong></h1>
+
+  <div class="callout" style="margin-top:14px;font-size:13.5px;">
+    <strong style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;color:var(--magenta-dark);">UX qualitativa → quantitativa</strong>
+    <span style="font-size:13px;font-weight:300;line-height:1.55;">CES (Customer Effort Score) é uma métrica global que mede <em>esforço percebido</em> — tipicamente via survey ("foi fácil resolver seu problema?"). Como não temos survey específico de CES na Nova Home, aproximamos via comportamento: <strong style="color:var(--magenta-dark);">tempo + interações + telas</strong> são proxies aceitos na literatura. Os 4 cards abaixo são as evidências de cada componente — e o último (CES estimado) compõe os três.</span>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:18px;margin-top:18px;">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Tempo</div>
+      <img src="imgs/card_54342.png" alt="Tempo da home até 1ª msg" style="width:100%;border-radius:12px;border:1px solid var(--lavender);background:#fff;padding:10px;"/>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Interações</div>
+        <img src="imgs/card_54344.png" alt="Interações e telas até 1ª msg" style="width:100%;border-radius:12px;border:1px solid var(--lavender);background:#fff;padding:10px;"/>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Mensagens</div>
+        <img src="imgs/card_54343.png" alt="Mensagens até 1ª msg" style="width:100%;border-radius:12px;border:1px solid var(--lavender);background:#fff;padding:10px;"/>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">CES Score estimado</div>
+      <img src="imgs/card_54345.png" alt="CES Score estimado — Home antiga vs Nova Home" style="width:100%;border-radius:12px;border:1px solid var(--lavender);background:#fff;padding:10px;"/>
+    </div>
+  </div>
+
+  <div class="section-footnote" style="margin-top:18px;">
+    Fonte: Metabase #54342, #54343, #54344, #54345 · CES varia 1–10 (menor = menos esforço) · Antiga: 6,8 · Nova agregado: 5,2 · Atalho de Sintomas (mais rápido): 4,3
+  </div>
+</section>
+
+<!-- ═══════════ s06 · Agente 00 entrega? ═══════════ -->
+<section id="s06" class="section">
+  <div class="section-label">06 · O Agente 00 entrega?</div>
+  <h1 class="section-title"><strong>Sim.</strong> Roteia ~50/50 entre clínico e administrativo<br>com classificação rápida e alta precisão</h1>
+
+  <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:32px;margin-top:18px;align-items:center;">
+    <div>
+      <img src="imgs/card_56118.png" alt="Distribuição por categoria do Agente 00" style="width:100%;max-width:440px;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:18px;"/>
+      <div class="section-footnote" style="margin-top:14px;">
+        Fonte: Metabase #56118 · 06/abr—05/mai · 561 canais classificados pela IA
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">94% dos textos livres já classificados pela IA</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">Após ajuste da base de treinamento (semana de 20/abr), saltamos de 37% → 96% — e mantivemos.</p>
+      </div>
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">Mediana de 26s para classificar</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">P50 ≈ 26s · P90 ≈ 144s. MLC e Screening são os mais rápidos; Indirect Health o mais demorado (mais perguntas de refinamento).</p>
+      </div>
+      <div class="card accent-dark">
+        <div class="card-title">Distribuição balanceada</div>
+        <p style="margin:0;font-size:13.5px;font-weight:300;line-height:1.55;color:var(--text);">51% Assistencial · 47% Administrativo · 2% sem rota — espelha a composição real da demanda do app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s07 · Mudança de operação ═══════════ -->
+<section id="s07" class="section">
+  <div class="section-label">07 · Mudança de operação no canal</div>
+  <h1 class="section-title">A IA transformou a Nova Home de <strong>outlier ruim</strong><br>em <strong>outlier bom</strong> em apenas semanas</h1>
+
+  <div style="margin-top:18px;">
+    <img src="imgs/card_57746.png" alt="% canais com mudança de operação por recorte" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+    <div class="section-footnote" style="margin-top:14px;">
+      Fonte: Metabase #57746 · 4 recortes mutuamente exclusivos · 09/mar—04/mai
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;">
+      <div class="card accent-dark">
+        <div class="card-title">O que conta como "mudança de operação"</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.55;color:var(--text);">Canal que foi roteado para uma <strong style="color:var(--magenta-dark);">operação categoricamente diferente</strong> ao longo do atendimento (Assistencial ↔ Administrativo, ou entre subcategorias administrativas distintas).</p>
+        <p style="margin:8px 0 0 0;font-size:12.5px;font-weight:300;line-height:1.5;color:var(--text-muted);">Não conta: re-roteamento dentro da mesma operação (ex: troca de fila entre médicos do time agudo).</p>
+      </div>
+      <div class="hypothesis" style="font-size:13.5px;margin-top:0;">
+        <strong>Leitura</strong>
+        Pré-A00 o texto livre fazia 40–65% (muito acima da Home antiga em 12%). Pós-A00 cai para 5–10% — <strong style="font-weight:500;">~50% melhor que a antiga</strong>. Atalho+sugestão é o mais consistente desde o lançamento.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s08 · CSAT ═══════════ -->
+<section id="s08" class="section">
+  <div class="section-label">08 · CSAT</div>
+  <h1 class="section-title">Sinal direcional positivo na fase teste,<br><strong>tendência de piora</strong> no período com Agente 00 — precisa investigar</h1>
+
+  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:28px;margin-top:18px;align-items:start;">
+    <div>
+      <img src="imgs/card_54352.png" alt="CSAT semanal — Nova Home vs Antiga (B2C)" style="width:100%;border-radius:14px;border:1px solid var(--lavender);background:#fff;padding:14px;"/>
+      <div class="section-footnote" style="margin-top:14px;">
+        Fonte: Metabase #54352 · B2C · "Novo CSAT AA" · resposta 1–5
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card accent-dark">
+        <div class="card-title">Cuidado de amostra</div>
+        <ul style="font-size:13px;">
+          <li>~20–30 respostas/semana B2C — <strong style="color:var(--magenta-dark);">amostra fraca</strong> para conclusões fortes.</li>
+          <li>Não dá para tirar veredito, dá para sinalizar tendência.</li>
+        </ul>
+      </div>
+      <div class="card accent-mag">
+        <div class="card-title" style="color:var(--magenta-dark);">Fase teste (sem A00, sem atalho+sugestão)</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.5;color:var(--text);">Mar/26 (semanas 03 a 06/04): Nova Home consistentemente acima da antiga — picos em 5,00 / 4,96 / 4,93 / 4,86. <strong style="color:var(--magenta-dark);">+~0,1 pt</strong> direcional.</p>
+      </div>
+      <div class="card accent-dark">
+        <div class="card-title">Fase com A00 + atalho/sugestão (06/abr+)</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.5;color:var(--text);">Cai para 4,56 / 4,59 / 4,56. Recuperação parcial em 4,82 e nova queda em 4,64. <strong style="color:var(--magenta-dark);">Tendência de piora que precisa ser melhor investigada.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ s09 · Métricas por macrotema ═══════════ -->
+<section id="s09" class="section">
+  <div class="section-label">09 · O que vem em cada operação</div>
+  <h1 class="section-title">Onde a IA performa bem, onde ela <strong>encrenca</strong>, e onde <br>os volumes mostram <strong>uso real</strong></h1>
+
+  <table class="data-table" style="margin-top:14px;font-size:12.5px;">
+    <thead>
+      <tr>
+        <th style="width:24%;">Macrotema</th>
+        <th class="num" style="width:8%;">Canais</th>
+        <th class="num" style="width:11%;">Classif. P50</th>
+        <th class="num" style="width:11%;">Classif. P90</th>
+        <th class="num" style="width:12%;">Confiança</th>
+        <th class="num" style="width:10%;">TMA P50</th>
+        <th class="num" style="width:11%;">CSAT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="group-header"><td colspan="7">Volume alto · 40+ canais</td></tr>
+      <tr><td class="label">Pagamentos</td><td class="num">77</td><td class="num">15s</td><td class="num">57s</td><td class="num">82%</td><td class="num">24 min</td><td class="num">4,62</td></tr>
+      <tr><td class="label">Tenho sintomas</td><td class="num">70</td><td class="num">11s</td><td class="num">62s</td><td class="num">85%</td><td class="num">26 min</td><td class="num">4,71</td></tr>
+      <tr><td class="label" style="color:var(--magenta-dark);">Drop ⚠</td><td class="num">67</td><td class="num">111s</td><td class="num">309s</td><td class="num" style="color:var(--magenta-dark);">14%</td><td class="num">44 min</td><td class="num">4,79</td></tr>
+      <tr><td class="label">Consultas</td><td class="num">42</td><td class="num">48s</td><td class="num">119s</td><td class="num">76%</td><td class="num">59 min</td><td class="num">4,78</td></tr>
+
+      <tr class="group-header"><td colspan="7">Volume médio · 18–25 canais</td></tr>
+      <tr><td class="label">Autorização ou Cobertura</td><td class="num">25</td><td class="num">70s</td><td class="num">206s</td><td class="num">69%</td><td class="num" style="color:var(--magenta-dark);">158 min</td><td class="num" style="color:var(--magenta-dark);">4,00</td></tr>
+      <tr><td class="label">Meu Plano</td><td class="num">25</td><td class="num">18s</td><td class="num">56s</td><td class="num">94%</td><td class="num">30 min</td><td class="num">5,00</td></tr>
+      <tr><td class="label">Consultar Rede Credenciada</td><td class="num">19</td><td class="num">17s</td><td class="num">129s</td><td class="num">81%</td><td class="num">37 min</td><td class="num">5,00</td></tr>
+      <tr><td class="label">Renovação de receita</td><td class="num">18</td><td class="num">11s</td><td class="num">23s</td><td class="num">99%</td><td class="num">24 min</td><td class="num">4,71</td></tr>
+
+      <tr class="group-header"><td colspan="7">Volume baixo · &lt;10 canais</td></tr>
+      <tr><td class="label">Emergência</td><td class="num">8</td><td class="num">20s</td><td class="num">47s</td><td class="num">88%</td><td class="num">42 min</td><td class="num">4,67</td></tr>
+      <tr><td class="label">Dúvidas gerais</td><td class="num">7</td><td class="num">19s</td><td class="num">77s</td><td class="num">77%</td><td class="num">21 min</td><td class="num">—</td></tr>
+      <tr><td class="label">Ausência de pedido médico</td><td class="num">7</td><td class="num">61s</td><td class="num" style="color:var(--magenta-dark);">2.992s</td><td class="num">46%</td><td class="num">69 min</td><td class="num">—</td></tr>
+      <tr><td class="label">Reembolso</td><td class="num">6</td><td class="num">24s</td><td class="num">67s</td><td class="num">77%</td><td class="num">65 min</td><td class="num">5,00</td></tr>
+      <tr><td class="label">Renovação de pedido médico</td><td class="num">5</td><td class="num">33s</td><td class="num">107s</td><td class="num">78%</td><td class="num">10 min</td><td class="num">5,00</td></tr>
+      <tr><td class="label">Demais (4 macrotemas)</td><td class="num">7</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-footnote">
+    Fonte: Metabase #56289 · 06/abr—05/mai · 18 macrotemas no total · ⚠ destaca pontos de atenção (Drop, Autorização)
+  </div>
+</section>
+
+<!-- ═══════════ s10 · Conclusões e backlog ═══════════ -->
+<section id="s10" class="section">
+  <div class="section-label">10 · O que vem agora</div>
+  <h1 class="section-title">O que está aberto<br>e o que precisamos <strong>discutir hoje</strong></h1>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:14px;">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--magenta-dark);margin-bottom:14px;">Pontos de atenção</div>
+      <div class="card accent-dark" style="margin-bottom:14px;">
+        <div class="card-title">CSAT do texto livre + A00 caiu</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.55;color:var(--text);">4,53 (n=43) vs 4,78 da Home antiga contemporânea. Amostra pequena, mas a tendência semanal confirma — gap concentrado no caminho com IA, não na UX.</p>
+      </div>
+      <div class="card accent-dark" style="margin-bottom:14px;">
+        <div class="card-title">11,8% dos canais A00 caem em drops da IA</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.55;color:var(--text);">Limite de mensagens da Triagem AI · inatividade. O gargalo passou da árvore antiga para esse limite — refinar prompts/fallback é prioridade.</p>
+      </div>
+      <div class="card accent-dark">
+        <div class="card-title">6% dos textos livres ainda não classificados</div>
+        <p style="margin:0;font-size:13px;font-weight:300;line-height:1.55;color:var(--text);">Investigar o resíduo — entender que tipos de mensagem ficam de fora.</p>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--magenta-dark);margin-bottom:14px;">Decisões abertas para discutir</div>
+      <div class="checklist">
+        <div class="checklist-item">
+          <div class="checkbox"></div>
+          <div>Como vamos avaliar o lançamento de <strong>2 atendimentos simultâneos</strong> (06/mai)?</div>
+        </div>
+        <div class="checklist-item">
+          <div class="checkbox"></div>
+          <div>Investigar a <strong>queda de CSAT</strong> no caminho texto livre + A00: é Triagem AI? é classificação errada? é tempo?</div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:18px;">
+        <strong style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;color:var(--magenta-dark);">Recomendação do squad</strong>
+        Atacar o backlog de Triagem AI antes de escalar para 100%. O ganho de UX e roteamento já está validado — o gargalo agora é qualidade da IA dentro do canal, não na entrada dele.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+function go(id, btn){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  if(target) target.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else {
+    const found = [...document.querySelectorAll('.nav-item')].find(b => b.getAttribute('onclick')?.includes(id));
+    if(found) found.classList.add('active');
+  }
+  window.scrollTo(0,0);
+}
+
+// Navegação por teclado (← / → / PageUp / PageDown)
+document.addEventListener('keydown', (e) => {
+  const items = [...document.querySelectorAll('.nav-item')];
+  const idx = items.findIndex(b => b.classList.contains('active'));
+  if(e.key === 'ArrowRight' || e.key === 'PageDown'){
+    if(idx < items.length - 1) items[idx + 1].click();
+  } else if(e.key === 'ArrowLeft' || e.key === 'PageUp'){
+    if(idx > 0) items[idx - 1].click();
+  }
+});
+</script>
+
+</body>
+</html>
